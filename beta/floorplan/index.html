@@ -71,6 +71,14 @@
         }
 
         .floor-panel.active { display: flex; }
+
+        .floor-figure { margin: 0; padding: 1rem; text-align: center; width: 100%; box-sizing: border-box; }
+        .frontage { max-width: 100%; width: 700px; height: auto; border-radius: 0.35rem; }
+        .floor-figure figcaption { margin: 0.75rem 0; }
+        .plan-svg { width: 100%; max-width: 420px; height: auto; }
+        .plan-label { font: 700 13px Arial, sans-serif; text-anchor: middle; fill: #0a5e49; }
+        .dim { stroke: #da291c; stroke-width: 2; }
+        .dim-text { font: 700 14px Arial, sans-serif; text-anchor: middle; fill: #da291c; }
     </style>
 </head>
 
@@ -92,7 +100,20 @@
                 <button type="button" class="floor-tab" data-floor="second" aria-pressed="false">Second floor</button>
             </div>
 
-            <section id="floor-ground" class="floor-panel active">Ground floor</section>
+            <section id="floor-ground" class="floor-panel active">
+                <figure class="floor-figure">
+                    <img src="frontage.png" alt="Mockup of the front of 89 Stryd Fawr" class="frontage">
+                    <figcaption>Ground floor: 5.0 m × 15.0 m</figcaption>
+                    <svg viewBox="0 0 420 1010" class="plan-svg" role="img" aria-label="Ground floor outline, 5.0 metres wide by 15.0 metres deep">
+                        <rect x="60" y="40" width="300" height="900" fill="#f7f3ea" stroke="#222" stroke-width="6"/>
+                        <text x="210" y="70" class="plan-label">STRYD FAWR (FRONT)</text>
+                        <line x1="60" y1="20" x2="360" y2="20" class="dim"/>
+                        <text x="210" y="14" class="dim-text">5.0 m</text>
+                        <line x1="30" y1="40" x2="30" y2="940" class="dim"/>
+                        <text x="0" y="0" class="dim-text" transform="translate(22 490) rotate(-90)">15.0 m</text>
+                    </svg>
+                </figure>
+            </section>
             <section id="floor-first" class="floor-panel">First floor</section>
             <section id="floor-second" class="floor-panel">Second floor</section>
         </div>
