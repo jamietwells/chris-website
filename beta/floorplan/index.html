@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Floorplan | Beta</title>
+    <title>89 Stryd Fawr | Floorplan</title>
     <link rel="stylesheet" href="../style.css">
 
     <style>
@@ -20,47 +20,57 @@
             background: #fff;
             border: 1px solid var(--border-strong, #333);
             border-radius: 0.5rem;
-            overflow: hidden;
         }
 
-        .floorplan-svg {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-
-        .floorplan-image {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-
-        .allocation {
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 22px;
-            font-weight: 700;
-            text-anchor: middle;
-            fill: #0a5e49;
-        }
-
-        .garage-sketches {
-            display: none;
-        }
-
-        .garage-sketches figure {
-            margin: 0 0 1.5rem;
-        }
-
-        .garage-sketches figcaption {
-            margin-bottom: 0.6rem;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 1rem;
-            font-weight: 700;
+        .floorplan-card h1 {
+            margin: 0 0 1rem;
             text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 1.4rem;
             color: #0a5e49;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
         }
+
+        .floor-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.25rem;
+        }
+
+        .floor-tab {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 0.35rem;
+            border: 1px solid var(--plaid-red, #da291c);
+            background: #fff;
+            color: var(--plaid-red, #da291c);
+            cursor: pointer;
+            padding: 0.5rem 1.25rem;
+        }
+
+        .floor-tab[aria-pressed="true"] {
+            background: var(--plaid-red, #da291c);
+            color: #fff;
+        }
+
+        .floor-panel {
+            min-height: 40vh;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed #999;
+            border-radius: 0.35rem;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #0a5e49;
+        }
+
+        .floor-panel.active { display: flex; }
     </style>
 </head>
 
@@ -74,105 +84,28 @@
 
     <main class="floorplan-wrap">
         <div class="floorplan-card">
-            <div class="floorplan-toggle" style="display:flex; justify-content:center; gap:0.6rem; margin-bottom:1.25rem; flex-wrap:wrap;">
-                <button type="button" class="floor-toggle-btn" data-plan="existing" aria-pressed="true"
-                    style="font-family:Arial,Helvetica,sans-serif; font-size:15px; font-weight:700; border-radius:0.35rem; border:1px solid var(--plaid-red,#da291c); background:var(--plaid-red,#da291c); color:#fff; cursor:pointer; padding:0.5rem 1.25rem;">
-                    SKETCH
-                </button>
-                <button type="button" class="floor-toggle-btn" data-plan="proposed" aria-pressed="false"
-                    style="font-family:Arial,Helvetica,sans-serif; font-size:15px; font-weight:700; border-radius:0.35rem; border:1px solid var(--plaid-red,#da291c); background:#fff; color:var(--plaid-red,#da291c); cursor:pointer; padding:0.5rem 1.25rem;">
-                    FLOORPLAN SVG
-                </button>
-                <button type="button" class="floor-toggle-btn" data-plan="garage" aria-pressed="false"
-                    style="font-family:Arial,Helvetica,sans-serif; font-size:15px; font-weight:700; border-radius:0.35rem; border:1px solid var(--plaid-red,#da291c); background:#fff; color:var(--plaid-red,#da291c); cursor:pointer; padding:0.5rem 1.25rem;">
-                    GARAGE FLOORPLAN SVG
-                </button>
-                <button type="button" class="floor-toggle-btn" data-plan="garage-sketch" aria-pressed="false"
-                    style="font-family:Arial,Helvetica,sans-serif; font-size:15px; font-weight:700; border-radius:0.35rem; border:1px solid var(--plaid-red,#da291c); background:#fff; color:var(--plaid-red,#da291c); cursor:pointer; padding:0.5rem 1.25rem;">
-                    GARAGE SKETCH
-                </button>
+            <h1>89 Stryd Fawr</h1>
+
+            <div class="floor-tabs">
+                <button type="button" class="floor-tab" data-floor="ground" aria-pressed="true">Ground floor</button>
+                <button type="button" class="floor-tab" data-floor="first" aria-pressed="false">First floor</button>
+                <button type="button" class="floor-tab" data-floor="second" aria-pressed="false">Second floor</button>
             </div>
 
-            <img
-              id="plan-existing"
-              class="floorplan-image"
-              src="existing-floorplan.png"
-              alt="Existing floor plan showing two en-suites, two bedrooms, a plant room, mini kitchen, landing, storage passage and study"
-            >
-            <img
-              id="plan-proposed"
-              class="floorplan-image"
-              src="proposed-simple.svg"
-              alt="Proposed floor plan outlining walls, windows, stairs and doors"
-              style="display:none;"
-            >
-            <img
-              id="plan-garage"
-              class="floorplan-image"
-              src="garage.svg"
-              alt="Garage floor plan showing six parking spaces and a central manoeuvring area"
-              style="display:none;"
-            >
-            <div id="plan-garage-sketch" class="garage-sketches">
-              <figure>
-                <figcaption>Ground Floor</figcaption>
-                <img
-                  class="floorplan-image"
-                  src="garage-sketch.png"
-                  alt="Rendered garage sketch showing a store and workshop, small kitchen, two W/Cs, stairs and two vans for scale"
-                >
-              </figure>
-              <figure>
-                <figcaption>First Floor</figcaption>
-                <img
-                  class="floorplan-image"
-                  src="garage-first-floor.png"
-                  alt="Rendered first-floor garage sketch showing two open rooms and their staircases"
-                >
-              </figure>
-              <figure>
-                <figcaption>Front Elevation 1</figcaption>
-                <img
-                  class="floorplan-image"
-                  src="garage-front-elevation.png"
-                  alt="Rendered front elevation of the garage building"
-                >
-              </figure>
-              <figure>
-                <figcaption>Front Elevation 2</figcaption>
-                <img
-                  class="floorplan-image"
-                  src="garage-front-elevation-2.png"
-                  alt="Second rendered front elevation of the garage building"
-                >
-              </figure>
-              <figure>
-                <figcaption>Rear Elevation</figcaption>
-                <img
-                  class="floorplan-image"
-                  src="garage-rear-elevation.png"
-                  alt="Rendered rear elevation showing two roller garage doors and glazed gable"
-                >
-              </figure>
-            </div>
-
+            <section id="floor-ground" class="floor-panel active">Ground floor</section>
+            <section id="floor-first" class="floor-panel">First floor</section>
+            <section id="floor-second" class="floor-panel">Second floor</section>
         </div>
     </main>
 
     <script>
-        document.querySelectorAll('.floor-toggle-btn[data-plan]').forEach(function (btn) {
+        document.querySelectorAll('.floor-tab').forEach(function (btn) {
             btn.addEventListener('click', function () {
-                var plan = btn.getAttribute('data-plan');
-                document.getElementById('plan-existing').style.display = plan === 'existing' ? 'block' : 'none';
-                document.getElementById('plan-proposed').style.display = plan === 'proposed' ? 'block' : 'none';
-                document.getElementById('plan-garage').style.display = plan === 'garage' ? 'block' : 'none';
-                document.getElementById('plan-garage-sketch').style.display = plan === 'garage-sketch' ? 'block' : 'none';
-
-                document.querySelectorAll('.floor-toggle-btn[data-plan]').forEach(function (b) {
-                    var active = b === btn;
-                    b.setAttribute('aria-pressed', active ? 'true' : 'false');
-                    b.style.background = active ? 'var(--plaid-red, #da291c)' : '#fff';
-                    b.style.color = active ? '#fff' : 'var(--plaid-red, #da291c)';
+                document.querySelectorAll('.floor-tab').forEach(function (b) {
+                    b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+                });
+                document.querySelectorAll('.floor-panel').forEach(function (p) {
+                    p.classList.toggle('active', p.id === 'floor-' + btn.getAttribute('data-floor'));
                 });
             });
         });
