@@ -644,6 +644,47 @@
       });
     });
 
+    const BUSINESS_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1OS8iu7s0CAD__v1i_2kIOiIGvgmNiRN3KAAI4V9XyaE/export?format=csv&gid=420468764';
+
+    function parseCsv(text) {
+      const rows = [];
+      let row = [], field = '', quoted = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (quoted) {
+          if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+          else if (ch === '"') quoted = false;
+          else field += ch;
+        } else if (ch === '"') quoted = true;
+        else if (ch === ',') { row.push(field); field = ''; }
+        else if (ch === '\n' || ch === '\r') {
+          if (ch === '\r' && text[i + 1] === '\n') i++;
+          row.push(field); field = '';
+          rows.push(row); row = [];
+        } else field += ch;
+      }
+      if (field || row.length) { row.push(field); rows.push(row); }
+      return rows;
+    }
+
+    // Business lookup: POLLING NUMBER -> NEW ADDRESS LINE 1 (business name) on the "THE BID" sheet
+    async function fetchBusinessSheet() {
+      const response = await fetch(BUSINESS_SHEET_URL);
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const rows = parseCsv(await response.text());
+      const header = rows[0].map(h => h.trim().toUpperCase());
+      const codeIdx = header.indexOf('POLLING NUMBER');
+      const nameIdx = header.indexOf('NEW ADDRESS LINE 1');
+      if (codeIdx < 0 || nameIdx < 0) throw new Error('Sheet columns not found');
+      const map = {};
+      rows.slice(1).forEach(r => {
+        const code = (r[codeIdx] || '').trim();
+        const name = (r[nameIdx] || '').trim();
+        if (code && name) map[code] = name;
+      });
+      return map;
+    }
+
     async function submitCode() {
       let code = "";
       codeInputs.forEach(input => code += input.value);
@@ -652,10 +693,15 @@
         let database = {};
         
         try {
-          const response = await fetch('business-lookup.json');
-          database = await response.json();
+          database = await fetchBusinessSheet();
         } catch (error) {
-          console.warn("Could not fetch remote JSON, using fallback map:", error);
+          console.warn("Could not fetch Google Sheet, trying local JSON:", error);
+          try {
+            const response = await fetch('business-lookup.json');
+            database = await response.json();
+          } catch (jsonError) {
+            console.warn("Could not fetch local JSON, using fallback map:", jsonError);
+          }
         }
 
         // Fallback embedded lookup map just in case the server fetch blocks or fails
