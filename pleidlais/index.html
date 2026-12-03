@@ -671,7 +671,7 @@
       return rows;
     }
 
-    // Business lookup: POLLING NUMBER (column B) -> columns H:L joined (address lines 1-3, post town, postcode)
+    // Business lookup: POLLING NUMBER (column B) -> columns H:J joined (address lines 1-3)
     async function fetchBusinessSheet() {
       const response = await fetch(BUSINESS_SHEET_URL);
       if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -679,7 +679,7 @@
       const map = {};
       rows.slice(1).forEach(r => {
         const code = (r[1] || '').trim();
-        const name = r.slice(7, 12).map(v => (v || '').trim()).filter(Boolean).join(', ');
+        const name = r.slice(7, 10).map(v => (v || '').trim()).filter(Boolean).join(', ');
         if (code && name) map[code] = name;
       });
       return map;
