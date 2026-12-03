@@ -570,6 +570,7 @@
 
     let currentLang = "en";
     let matchedBusinessName = "";
+    let businessAddresses = {};
 
     function setLanguage(lang) {
       currentLang = lang;
@@ -677,10 +678,15 @@
       const nameIdx = header.indexOf('NEW ADDRESS LINE 1');
       if (codeIdx < 0 || nameIdx < 0) throw new Error('Sheet columns not found');
       const map = {};
+      businessAddresses = {};
       rows.slice(1).forEach(r => {
         const code = (r[codeIdx] || '').trim();
         const name = (r[nameIdx] || '').trim();
-        if (code && name) map[code] = name;
+        if (code && name) {
+          map[code] = name;
+          // Columns H:L hold the address (lines 1-3, post town, postcode)
+          businessAddresses[code] = r.slice(7, 12).map(v => (v || '').trim()).filter(Boolean).join(', ');
+        }
       });
       return map;
     }
@@ -785,6 +791,7 @@
       const data = {
         code: code,
         business_name: matchedBusinessName,
+        business_address: businessAddresses[code] || "",
         name: document.getElementById("name").value.trim(),
         email: document.getElementById("email").value.trim(),
         vote: document.querySelector('input[name="vote"]:checked').value,
