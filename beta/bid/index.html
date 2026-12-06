@@ -790,9 +790,12 @@
           : '';
           
         const pvBadge = item.isPostalVoter ? ' [PV]' : '';
+        const masterSortLabel = BID_MODE && Number.isFinite(item.masterSortOrder)
+          ? ` / #${item.masterSortOrder}`
+          : '';
         const walkInfo = item.subroad
-          ? `<strong>Walk: ${escapeHtml(item.walk)} / ${escapeHtml(item.subroad)} / ${escapeHtml(item.sortOrder)}</strong>`
-          : `<strong>Walk: ${escapeHtml(item.walk)} / ${escapeHtml(item.sortOrder)}</strong>`;
+          ? `<strong>Walk: ${escapeHtml(item.walk)} / ${escapeHtml(item.subroad)} / ${escapeHtml(item.sortOrder)}${masterSortLabel}</strong>`
+          : `<strong>Walk: ${escapeHtml(item.walk)} / ${escapeHtml(item.sortOrder)}${masterSortLabel}</strong>`;
         
         // Build address from the individual address line columns + postcode with Pwllheli (all walks, including 18)
         const addressParts2 = [];
@@ -1257,7 +1260,8 @@
           updateWardWalkToggleState();
           updateTotalElectors();
           if (BID_MODE) {
-            container.querySelector('.key-header').style.display = 'none';
+            container.querySelector('#keyTitle').style.display = 'none';
+            container.querySelector('.key-header').style.justifyContent = 'flex-end';
             container.querySelectorAll('.key-content > *').forEach(el => {
               if (el.id !== 'switchSourceBtn') el.style.display = 'none';
             });
