@@ -742,7 +742,7 @@
         }
         const msoValue = item.masterSortOrder;
         const isSortFlagged = BID_MODE && (msoValue === 0 || msoValue >= 151);
-        const fillColor = isPostalVoter ? '#FFD700' : (isSortFlagged ? '#FFFF00' : walkCfg.color);
+        const fillColor = isPostalVoter ? '#FFD700' : (isSortFlagged ? '#FFD700' : walkCfg.color);
 
         const markerRadius = 7;
         if (!Number.isFinite(item.lat) || !Number.isFinite(item.lng)) {
@@ -815,7 +815,7 @@
           isPostalVoter: item.isPostalVoter,
           isShuttleworth: item.isShuttleworth,
           electors: electorsCount,
-          walkColor: isSortFlagged ? '#FFFF00' : walkCfg.color
+          walkColor: isSortFlagged ? '#FFD700' : walkCfg.color
         };
 
         allBuiltMarkers.push(markerData);
