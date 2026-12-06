@@ -498,6 +498,10 @@
         const envelopeNameIndex = headers.findIndex(h => h.trim() === 'ENVELOPE NAME');
         const subroadIndex = headers.findIndex(h => h.trim() === 'SUBROAD');
         const sortOrderIndex = headers.findIndex(h => h.trim() === 'SORT ORDER');
+        const masterSortIndex = (() => {
+          const idx = headers.findIndex(h => h.trim().toUpperCase() === 'MASTER SORT ORDER');
+          return idx >= 0 ? idx : 14; // column O
+        })();
         
         let shuttleworthFound = [];
         for (let i = 1; i < electorsLines.length && (isBidMode || i <= MAX_RECORD); i++) {
@@ -535,6 +539,7 @@
             isShuttleworth: isShuttleworth,
             subroad: subroadIndex >= 0 ? cells[subroadIndex] : '',
             sortOrder: sortOrderIndex >= 0 ? cells[sortOrderIndex] : '',
+            masterSortOrder: parseInt(String(cells[masterSortIndex] ?? '').trim(), 10),
             walk: walkIndex >= 0 ? String(cells[walkIndex]) : '',
             lat: latIndex >= 0 ? parseFloat(cells[latIndex]) || 0 : 0,
             lng: lngIndex >= 0 ? parseFloat(cells[lngIndex]) || 0 : 0
@@ -735,7 +740,9 @@
         if (isPostalVoter) {
           pvMatchCount++;
         }
-        const fillColor = isPostalVoter ? '#FFD700' : walkCfg.color;
+        const msoValue = item.masterSortOrder;
+        const isSortFlagged = BID_MODE && (msoValue === 0 || msoValue >= 151);
+        const fillColor = isPostalVoter ? '#FFD700' : (isSortFlagged ? '#FFFF00' : walkCfg.color);
 
         const markerRadius = 7;
         if (!Number.isFinite(item.lat) || !Number.isFinite(item.lng)) {
@@ -808,7 +815,7 @@
           isPostalVoter: item.isPostalVoter,
           isShuttleworth: item.isShuttleworth,
           electors: electorsCount,
-          walkColor: walkCfg.color
+          walkColor: isSortFlagged ? '#FFFF00' : walkCfg.color
         };
 
         allBuiltMarkers.push(markerData);
