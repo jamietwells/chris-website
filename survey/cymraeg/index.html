@@ -61,6 +61,7 @@
     header {
       text-align: center;
       padding: 20px 15px 0;
+      margin-top: auto;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -68,7 +69,7 @@
     }
 
     .header-box {
-      display: inline-block;
+      display: block;
       border: 2px solid #0a1a3e;
       padding: 15px 30px;
       background: #fcf4ed;
@@ -84,7 +85,7 @@
     }
 
     .main-title-box {
-      display: inline-block;
+      display: block;
       border: 2px solid #0a1a3e;
       padding: 15px 30px;
       background: #fcf4ed;
@@ -100,9 +101,18 @@
       text-align: center;
     }
 
+    .header-box,
+    .main-title-box,
+    .welcome-description,
+    .welcome-link,
+    .switch-language-btn {
+      width: min(420px, 100%);
+      text-align: center;
+    }
+
     main {
       padding: 20px 15px;
-      flex: 1;
+      margin-bottom: auto;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
@@ -124,12 +134,12 @@
       color: #0a1a3e;
       border: 2px solid #0a1a3e;
       padding: 15px 30px;
-      display: inline-block;
+      display: block;
       background: #fcf4ed;
     }
 
     .welcome-link {
-      display: inline-block;
+      display: block;
       text-decoration: none;
       color: #fff;
       font-weight: 700;
@@ -141,7 +151,7 @@
       text-transform: uppercase;
       transition: all 0.3s ease;
       margin: 0;
-      min-width: 300px;
+      text-align: center;
     }
 
     .welcome-link:hover {
@@ -150,7 +160,7 @@
     }
 
     .switch-language-btn {
-      display: inline-block;
+      display: block;
       text-decoration: none;
       color: #fff;
       font-weight: 700;
@@ -162,7 +172,7 @@
       text-transform: uppercase;
       transition: all 0.3s ease;
       margin: 20px 0 0 0;
-      min-width: 300px;
+      text-align: center;
     }
 
     .switch-language-btn:hover {
